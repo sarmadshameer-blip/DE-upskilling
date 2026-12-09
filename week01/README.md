@@ -65,15 +65,25 @@ The row written before `down` is still there after `up`, because it lives on the
 
 ## Results
 
-_To be filled in after running against Postgres._
+Run on Postgres 17 in Docker against `yellow_tripdata_2021-01.csv.gz` (1,369,765 rows loaded, 265 zones). Full query output is saved in [results/](results/).
 
 | Question | Result |
 |---|---|
-| (a) Trips per day, January 2021 | |
-| (b) Top 5 pickup zones by total fare | |
-| (c) Trips with NULL passenger_count | |
-| (d) Average tip where tip is not NULL | |
-| Persistence check after down / up | |
+| (a) Trips per day, January 2021 | 31 rows, 1,369,741 trips in total. Busiest day Jan 28 (56,444), quietest Jan 1 (24,827). See [results/q1_trips_per_day.txt](results/q1_trips_per_day.txt). |
+| (b) Top 5 pickup zones by total fare | See table below |
+| (c) Trips with NULL passenger_count | 98,352 |
+| (d) Average tip where tip is not NULL | 1.92 |
+| Persistence check after down / up | Row written before `docker compose down` was still there after `up`, and all 1,369,765 trips were still loaded. |
+
+**(b) Top 5 pickup zones by total `fare_amount`:**
+
+| Borough | Zone | Total fare | Trips |
+|---|---|---:|---:|
+| Queens | JFK Airport | 1,384,348.15 | 32,371 |
+| Manhattan | Upper East Side North | 667,068.77 | 74,397 |
+| Manhattan | Upper East Side South | 624,391.14 | 73,029 |
+| Queens | LaGuardia Airport | 480,249.81 | 16,907 |
+| Manhattan | Lenox Hill East | 474,855.89 | 41,621 |
 
 ## Findings from checking the data
 
@@ -85,7 +95,7 @@ _To be filled in after running against Postgres._
 
 ## What broke
 
-- Docker could not be installed yet: installing WSL2 and Docker Desktop needs admin rights on my laptop, and I have asked the admin to install them. Because of that, the compose file and SQL are written but have not been run yet.
+- Docker needed admin rights to install. The admin first installed Docker Desktop without WSL2, so it showed "Docker Desktop is unable to start". It worked after WSL2 was installed and the laptop restarted.
 <!-- Add anything else that went wrong, and how you got past it. -->
 
 ## Reflection
