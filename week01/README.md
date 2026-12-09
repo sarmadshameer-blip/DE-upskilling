@@ -89,7 +89,7 @@ Run on Postgres 17 in Docker against `yellow_tripdata_2021-01.csv.gz` (1,369,765
 
 
 ## Findings from checking the data
-
+Data contains missing passenger_count and tip amount.
 
 ## Task 3: COUNT(*) vs COUNT(passenger_count)
 
@@ -102,4 +102,3 @@ Count(*) counts every row in the table irrespective of the value in the columns 
 ## Reflection
 
 1. Setting up the environment and understanding how things work after a long time was challenging. I think first exercise is all about knowing how to setup packages for DE workflow so it should also contain the guidelines. In the coming weeks I am curious to know where these exercises will help in day to day DE tasks.
--->
