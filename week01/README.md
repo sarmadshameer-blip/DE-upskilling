@@ -86,7 +86,7 @@ Run on Postgres 17 in Docker against `yellow_tripdata_2021-01.csv.gz` (1,369,765
 | Manhattan | Lenox Hill East | 474,855.89 | 41,621 |
 
 ## Findings from checking the data
-Data contains missing passenger_count and tip amount.
+Data contains missing passenger_count.
 
 ## Task 3: COUNT(*) vs COUNT(passenger_count)
 
