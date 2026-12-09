@@ -70,11 +70,8 @@ Run on Postgres 17 in Docker against `yellow_tripdata_2021-01.csv.gz` (1,369,765
 | Question | Result |
 |---|---|
 | (a) Trips per day, January 2021 | 31 rows, 1,369,741 trips in total. Busiest day Jan 28 (56,444), quietest Jan 1 (24,827). See [results/q1_trips_per_day.txt](results/q1_trips_per_day.txt). |
-| (b) Top 5 pickup zones by total fare | See table below |
-| (c) Trips with NULL passenger_count | 98,352 |
-| (d) Average tip where tip is not NULL | 1.92 |
-| Persistence check after down / up | Row written before `docker compose down` was still there after `up`, and all 1,369,765 trips were still loaded. |
 
+| (b) Top 5 pickup zones by total fare | See table below |
 **(b) Top 5 pickup zones by total `fare_amount`:**
 
 | Borough | Zone | Total fare | Trips |
@@ -85,25 +82,24 @@ Run on Postgres 17 in Docker against `yellow_tripdata_2021-01.csv.gz` (1,369,765
 | Queens | LaGuardia Airport | 480,249.81 | 16,907 |
 | Manhattan | Lenox Hill East | 474,855.89 | 41,621 |
 
+| (c) Trips with NULL passenger_count | 98,352 |
+
+| (d) Average tip where tip is not NULL | 1.92 |
+| Persistence check after down / up | Row written before `docker compose down` was still there after `up`, and all 1,369,765 trips were still loaded. |
+
+
 ## Findings from checking the data
 
-<!-- Write your own findings here. Things you checked in the raw CSV before writing the queries are worth noting. -->
 
 ## Task 3: COUNT(*) vs COUNT(passenger_count)
 
-<!-- Two sentences, in your own words. -->
+Count(*) counts every row in the table irrespective of the value in the columns , while Count(passenger_count) counts only the rows where the column has non-null values. In the dataset there are 98352 trips with Null Passenger_count hence Count(*) shows more numbers than count(passenger_count).
 
 ## What broke
 
-- Docker needed admin rights to install. The admin first installed Docker Desktop without WSL2, so it showed "Docker Desktop is unable to start". It worked after WSL2 was installed and the laptop restarted.
-<!-- Add anything else that went wrong, and how you got past it. -->
+- Docker needed admin rights to install. The admin first installed Docker Desktop without WSL2, so it showed "Docker Desktop is unable to start". It worked after WSL2 was installed and the laptop restarted. That is why I was unable to submit it last week.
 
 ## Reflection
 
-<!-- Five lines, in your own words:
-1. What was hard
-2. ...
-3. What I would do differently
-4. ...
-5. One question for the mentor
+1. Setting up the environment and understanding how things work after a long time was challenging. I think first exercise is all about knowing how to setup packages for DE workflow so it should also contain the guidelines. In the coming weeks I am curious to know where these exercises will help in day to day DE tasks.
 -->
