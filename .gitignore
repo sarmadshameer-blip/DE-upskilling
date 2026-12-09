@@ -1,7 +1,6 @@
 # Secrets: never commit passwords or keys
 .env
 .env.*
-!.env.example
 
 # Data files: too big for Git, and re-downloadable
 data/

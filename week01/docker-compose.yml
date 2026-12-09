@@ -1,0 +1,45 @@
+# Week 1 - Task 1: Postgres + pgAdmin, with database data on a named volume.
+# Start:  docker compose up -d
+# Stop:   docker compose down        (keeps the volume, so data survives)
+# Wipe:   docker compose down -v     (also deletes the volume - data is gone)
+
+services:
+  postgres:
+    # Pinned to 17: from Postgres 18 the image stores data under a different path.
+    image: postgres:17
+    container_name: week01-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume: Docker manages it, and it outlives the container.
+      - pgdata:/var/lib/postgresql/data
+      # Read-only mounts so psql inside the container can see the CSVs and SQL files.
+      - ./data:/data:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: week01-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  pgadmin_data:
