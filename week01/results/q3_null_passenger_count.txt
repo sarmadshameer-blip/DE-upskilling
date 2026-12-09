@@ -1,0 +1,5 @@
+﻿ trips_with_null_passenger_count 
+---------------------------------
+                           98352
+(1 row)
+

@@ -1,0 +1,9 @@
+﻿  borough  |         zone          | total_fare | trips 
+-----------+-----------------------+------------+-------
+ Queens    | JFK Airport           | 1384348.15 | 32371
+ Manhattan | Upper East Side North |  667068.77 | 74397
+ Manhattan | Upper East Side South |  624391.14 | 73029
+ Queens    | LaGuardia Airport     |  480249.81 | 16907
+ Manhattan | Lenox Hill East       |  474855.89 | 41621
+(5 rows)
+
