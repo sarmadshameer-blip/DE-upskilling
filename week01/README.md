@@ -4,7 +4,7 @@
 
 | Task | What | Files |
 |---|---|---|
-| 1. Docker | Postgres 17 + pgAdmin via Docker Compose. Database data lives on the named volume `pgdata`, so it survives `docker compose down` / `up`. | [docker-compose.yml](docker-compose.yml), [.env.example](.env.example), [sql/persistence_check.sql](sql/persistence_check.sql) |
+| 1. Docker | Postgres 17 + pgAdmin via Docker Compose. Database data lives on the named volume `pgdata`, so it survives `docker compose down` / `up`. | [docker-compose.yml](docker-compose.yml), [sql/persistence_check.sql](sql/persistence_check.sql) |
 | 2. SQL | One query per question on the NYC yellow taxi data (January 2021). | [sql/q1_trips_per_day.sql](sql/q1_trips_per_day.sql), [sql/q2_top5_pickup_zones_by_fare.sql](sql/q2_top5_pickup_zones_by_fare.sql), [sql/q3_null_passenger_count.sql](sql/q3_null_passenger_count.sql), [sql/q4_avg_tip_not_null.sql](sql/q4_avg_tip_not_null.sql) |
 | 3. Explain it | COUNT(*) vs COUNT(passenger_count). | [below](#task-3-count-vs-countpassenger_count) |
 | 4. Git hygiene | One commit per piece of work; `.gitignore` excludes data files and `.env`. | [../.gitignore](../.gitignore) |
@@ -15,11 +15,17 @@ Data loading is done in SQL with `COPY` ([sql/00_load_data.sql](sql/00_load_data
 
 Needs Docker (Docker Desktop with WSL2 on Windows) and Git. Commands are for PowerShell, run from the `week01/` folder.
 
-**1. Settings.** Copy the example and change the passwords:
+**1. Settings.** Create a file called `.env` in `week01/` with these five settings, choosing your own passwords. `.env` is gitignored, so credentials are never pushed to the repo.
 
-```powershell
-Copy-Item .env.example .env
 ```
+POSTGRES_USER=root
+POSTGRES_PASSWORD=<choose a password>
+POSTGRES_DB=ny_taxi
+PGADMIN_EMAIL=admin@example.com
+PGADMIN_PASSWORD=<choose a password>
+```
+
+The commands below assume `POSTGRES_USER=root` and `POSTGRES_DB=ny_taxi`.
 
 **2. Data.** Download into `week01/data/` (gitignored, not in the repo):
 
